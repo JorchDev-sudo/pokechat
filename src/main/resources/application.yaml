@@ -5,6 +5,14 @@ spring:
   graphql:
     websocket:
       path: /graphql
+    cors:
+      allowed-origins:
+        - http://localhost:5173
+      allowed-methods:
+        - GET
+        - POST
+      allowed-headers:
+        - "*"
 
   r2dbc:
     url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME}
@@ -19,7 +27,10 @@ spring:
 
 logging:
   level:
-    root: INFO
+    root: DEBUG
 
 server:
   port: 8082
+
+internal-jwt:
+  public-key: ${PUBLIC_KEY}

@@ -16,6 +16,7 @@ type Message {
 
 type Query {
     findMessages(conversationId: ID!, limit: Int, before: DateTime): [Message!]!
+    findConversations: [Conversation!]!
 }
 type Mutation {
     startConversation(participantIds: [ID!]!): Conversation!
