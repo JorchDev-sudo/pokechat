@@ -19,6 +19,7 @@ type Query {
     findConversations: [Conversation!]!
 }
 type Mutation {
+    hideConversation(conversationId: ID!): Boolean!
     startConversation(participantIds: [ID!]!): Conversation!
     sendMessage(conversationId: ID!, content: String!): Message!
 }

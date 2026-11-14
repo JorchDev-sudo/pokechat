@@ -36,4 +36,10 @@ public class ConversationController {
     public Mono<Map<Conversation, List<UUID>>> participantIds(List<Conversation> conversations) {
         return conversationService.participantsByConversation(conversations);
     }
+
+    @MutationMapping
+    public Mono<Boolean> hideConversation(@Argument UUID conversationId,
+                                          @ContextValue(TrainerIdInterceptor.CONTEXT_KEY) UUID callerId) {
+        return conversationService.hideConversation(conversationId, callerId);
+    }
 }
